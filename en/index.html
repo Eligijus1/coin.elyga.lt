@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>eLyga coin – a blockchain in PHP, built to learn from</title>
+  <meta name="description" content="A teaching cryptocurrency written in PHP: from a single server to a blockchain with signatures and proof of work. Six steps you can try in your browser.">
+  <meta name="theme-color" content="#050a18">
+
+  <link rel="canonical" href="https://coin.elyga.lt/en/">
+  <link rel="alternate" hreflang="lt" href="https://coin.elyga.lt/">
+  <link rel="alternate" hreflang="en" href="https://coin.elyga.lt/en/">
+  <link rel="alternate" hreflang="x-default" href="https://coin.elyga.lt/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="eLyga coin">
+  <meta property="og:title" content="eLyga coin – a blockchain in PHP">
+  <meta property="og:description" content="A teaching cryptocurrency: six steps from a single server to a blockchain, all of which you can try in your browser.">
+  <meta property="og:url" content="https://coin.elyga.lt/en/">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:locale:alternate" content="lt_LT">
+  <meta property="og:image" content="https://coin.elyga.lt/img/og-en.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="eLyga coin – a blockchain in PHP">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../css/style.css?v=1">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "eLyga coin",
+    "url": "https://coin.elyga.lt/en/",
+    "description": "A teaching cryptocurrency written in PHP: six steps from a single server to a blockchain.",
+    "inLanguage": "en",
+    "isPartOf": { "@type": "WebSite", "name": "eLyga coin", "url": "https://coin.elyga.lt/" }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+
+  <header>
+    <nav class="nav" aria-label="Main menu">
+      <a class="logo" href="./" aria-label="eLyga coin">e<b>L</b>yga <span>coin</span></a>
+      <span class="nav__links">
+        <a href="#idea">Idea</a>
+        <a href="#steps">Steps</a>
+        <a href="#open">What is left</a>
+        <a href="#code">Code</a>
+      </span>
+      <a class="nav__lang" href="../" lang="lt" hreflang="lt" title="Lietuviška versija">LT</a>
+    </nav>
+  </header>
+
+  <main id="content">
+    <div class="hero">
+      <canvas class="hero__canvas" id="circuits" aria-hidden="true"></canvas>
+      <div class="wrap">
+        <div class="hero__inner">
+          <div class="hero__text">
+            <p class="label">A teaching project · 2018</p>
+            <h1>eLyga coin <em>Blockchain in PHP? Yes, we can!</em></h1>
+            <p class="hero__lead">A tiny cryptocurrency I wrote for my talk “Blockchain in PHP”. It will not make you rich, but it shows how these systems work inside: six steps, and you can try each one right here in the browser.</p>
+            <div class="actions">
+              <a class="btn" href="#steps">Start with step 1
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+              </a>
+              <a class="link" href="https://github.com/Eligijus1/Blockchain_in_PHP" rel="noopener">Code on GitHub</a>
+            </div>
+            <p class="hero__note">This is not an investment: eLyga coin cannot be bought or sold. You can only watch how it works.</p>
+          </div>
+
+          <div class="coin-stage" id="coin-stage">
+            <div class="coin__glow" aria-hidden="true"></div>
+            <button class="coin" id="coin" type="button" aria-label="Flip the coin" title="Click to flip">
+              <span class="coin__body">
+                <span class="coin__edge" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                <svg class="coin__face coin__face--front" viewBox="0 0 200 200" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="g-rim" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="#fff4c8"/><stop offset=".3" stop-color="#f3c552"/>
+                      <stop offset=".62" stop-color="#b47a1c"/><stop offset="1" stop-color="#f7da84"/>
+                    </linearGradient>
+                    <radialGradient id="g-disc" cx=".38" cy=".3" r=".9">
+                      <stop offset="0" stop-color="#ffe9a8"/><stop offset=".55" stop-color="#e0a93a"/><stop offset="1" stop-color="#9a6614"/>
+                    </radialGradient>
+                    <linearGradient id="g-sign" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#fffbe6"/><stop offset="1" stop-color="#ffd35c"/>
+                    </linearGradient>
+                    <pattern id="p-bits" width="8" height="8" patternUnits="userSpaceOnUse">
+                      <rect x="1" y="1" width="2.4" height="2.4" fill="#8f5f12" opacity=".55"/>
+                      <rect x="5" y="5" width="2.4" height="2.4" fill="#fff0b8" opacity=".5"/>
+                      <rect x="5" y="1" width="1.4" height="1.4" fill="#8f5f12" opacity=".35"/>
+                    </pattern>
+                  </defs>
+                  <circle cx="100" cy="100" r="99" fill="url(#g-rim)"/>
+                  <circle cx="100" cy="100" r="88" fill="#a36d18"/>
+                  <circle cx="100" cy="100" r="80" fill="none" stroke="#f6d37a" stroke-width="9" stroke-dasharray="10.4 5.3"/>
+                  <circle cx="100" cy="100" r="71" fill="url(#g-disc)"/>
+                  <circle cx="100" cy="100" r="71" fill="url(#p-bits)"/>
+                  <circle cx="100" cy="100" r="71" fill="none" stroke="#fff0b8" stroke-width="1.2" opacity=".7"/>
+                  <g fill="url(#g-sign)" stroke="#7d5010" stroke-width="1.6" stroke-linejoin="round">
+                    <path d="M99 56h20v62h34v20H99z"/>
+                    <path d="M102 43h5v13h-5zM111 43h5v13h-5zM102 138h5v13h-5zM111 138h5v13h-5z"/>
+                    <path d="M79.200 115.400Q79.200 118.800 76.600 122.500Q74.000 126.200 68.800 128.700Q63.600 131.200 57.000 131.200Q49.600 131.200 43.900 127.700Q38.200 124.200 35.100 118.100Q32.000 112.000 32.000 104.400Q32.000 96.500 35.200 90.300Q38.400 84.100 44.000 80.700Q49.600 77.300 56.500 77.300Q63.400 77.300 68.500 80.400Q73.600 83.500 76.300 88.600Q79.000 93.700 79.000 99.500Q79.000 103.000 77.300 104.800Q75.600 106.600 71.900 106.600L44.300 106.600Q44.500 113.100 48.000 117.000Q51.500 120.900 57.300 120.900Q61.300 120.900 63.900 119.300Q66.500 117.700 68.500 115.000Q69.800 113.300 70.900 112.500Q72.000 111.700 73.800 111.700Q76.200 111.700 77.700 112.700Q79.200 113.700 79.200 115.400ZM56.300 87.300Q51.500 87.300 48.400 90.300Q45.300 93.300 44.500 98.400L67.500 98.400Q67.100 93.200 64.100 90.250Q61.100 87.300 56.300 87.300Z" stroke-width="1.2"/>
+                  </g>
+                </svg>
+                <svg class="coin__face coin__face--back" viewBox="0 0 200 200" aria-hidden="true">
+                  <defs>
+                    <path id="arc-top" d="M100 100m-79 0a79 79 0 1 1 158 0"/>
+                    <path id="arc-bottom" d="M100 100m-84 0a84 84 0 0 0 168 0"/>
+                  </defs>
+                  <circle cx="100" cy="100" r="99" fill="url(#g-rim)"/>
+                  <circle cx="100" cy="100" r="88" fill="#a36d18"/>
+                  <circle cx="100" cy="100" r="71" fill="url(#g-disc)"/>
+                  <circle cx="100" cy="100" r="71" fill="url(#p-bits)"/>
+                  <g fill="#fff0b8" font-family="Segoe UI, system-ui, sans-serif" font-weight="700" font-size="11.5" letter-spacing="3.2" text-anchor="middle">
+                    <text><textPath href="#arc-top" startOffset="50%">BLOCKCHAIN IN PHP</textPath></text>
+                    <text><textPath href="#arc-bottom" startOffset="50%">ELYGACOIN · 2018</textPath></text>
+                  </g>
+                  <g fill="url(#g-sign)" stroke="#7d5010" stroke-width="1.6" stroke-linejoin="round">
+                    <rect x="46" y="82" width="30" height="36" rx="4"/>
+                    <rect x="85" y="82" width="30" height="36" rx="4"/>
+                    <rect x="124" y="82" width="30" height="36" rx="4"/>
+                    <path d="M76 97h9v6h-9zM115 97h9v6h-9z"/>
+                  </g>
+                </svg>
+              </span>
+            </button>
+            <p class="coin__caption" id="coin-caption" aria-live="polite">Click the coin: it is the only way to “spend” it.</p>
+          </div>
+        </div>
+
+        <ul class="facts">
+          <li><strong>1,000,000</strong>coins in the first block. All the author’s</li>
+          <li><strong>6 steps</strong>from a single file to a chain</li>
+          <li><strong>0 €</strong>exchange rate. The most stable coin around</li>
+        </ul>
+      </div>
+    </div>
+
+    <section class="section section--promo" id="promises">
+      <div class="wrap">
+        <p class="label">A word from our sponsor</p>
+        <h2>Like every self-respecting coin, <em>we promise a lot.</em></h2>
+        <p class="section__lead">These four promises come straight from a slide of the talk. I added the small print just now.</p>
+        <ul class="promises">
+          <li>
+            <h3>Reliable investment!</h3>
+            <p>The rate has not moved since 2018: 0 €. Nobody else is that stable.</p>
+          </li>
+          <li>
+            <h3>High growth potential!</h3>
+            <p>From zero, the only way is up. Mathematically flawless.</p>
+          </li>
+          <li>
+            <h3>Full security and anonymity!</h3>
+            <p>All three network participants are known by name: Eligijus, Petras and Jonas.</p>
+          </li>
+          <li>
+            <h3>Availability!</h3>
+            <p>Works anywhere somebody has run <code>php -S localhost:8000</code>.</p>
+          </li>
+        </ul>
+        <p class="promises__fine">Seriously, though: this is a joke. eLyga coin is a teaching project and cannot be bought or sold. The last promise, availability, is a real technical problem, however, and it is where everything starts.</p>
+      </div>
+    </section>
+
+    <section class="section" id="idea">
+      <div class="wrap">
+        <p class="label">Idea</p>
+        <h2>A cryptocurrency is not magic. It is <em>four problems and four solutions.</em></h2>
+        <p class="section__lead">In the talk I started with the simplest “currency” you can write in ten minutes and kept asking what was wrong with it. Each answer adds one layer, until you end up with a blockchain.</p>
+        <ol class="problems">
+          <li>
+            <span class="problems__no">1</span>
+            <h3>Availability</h3>
+            <p class="problems__q">One server goes down and the money is gone.</p>
+            <p class="problems__a"><b>Decentralisation:</b> many equal nodes that exchange what they know.</p>
+          </li>
+          <li>
+            <span class="problems__no">2</span>
+            <h3>Identity</h3>
+            <p class="problems__q">With no server, there is nobody to check a password.</p>
+            <p class="problems__a"><b>Cryptographic keys:</b> sign with the private key, anyone verifies with the public one.</p>
+          </li>
+          <li>
+            <span class="problems__no">3</span>
+            <h3>Double spending</h3>
+            <p class="problems__q">The same coins can be signed over to two recipients.</p>
+            <p class="problems__a"><b>Proof of work and a chain:</b> a record costs time, and blocks are tied together by hashes.</p>
+          </li>
+          <li>
+            <span class="problems__no">4</span>
+            <h3>Forks</h3>
+            <p class="problems__q">Two nodes created a block at the same time. Which one do you trust?</p>
+            <p class="problems__a"><b>The longest chain rule:</b> the branch with more work in it wins.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="steps">
+      <div class="wrap">
+        <p class="label">Six steps</p>
+        <h2>From a single file to <em>a blockchain</em></h2>
+        <p class="section__lead">The step numbers match the directories in the repository. The examples below run in your browser: nothing is sent anywhere and everything is gone when you reload the page.</p>
+
+        <article class="step" id="step-1">
+          <header class="step__head">
+            <span class="step__no">1</span>
+            <div>
+              <h3>The money core</h3>
+              <p class="step__path">ElygaCoin/1_money_core</p>
+            </div>
+          </header>
+          <div class="step__body">
+            <div class="step__text">
+              <p>The simplest possible “currency”: one PHP file and one JSON file with balances. Three endpoints: <code>/balance</code>, <code>/user</code> and <code>/transfer</code>. The whole million coins initially belongs to Eligijus. Yes, the author. Pure coincidence.</p>
+              <pre class="code"><code>$balances[$from] -= $amount;
+$balances[$to] += $amount;
+file_put_contents($db, json_encode($balances));</code></pre>
+              <p class="step__problem"><b>What is wrong:</b> everything hangs on one server. When it is off, there is no money, and its owner can rewrite <code>balance.json</code> any way they like.</p>
+            </div>
+            <div class="demo" data-demo="core"><noscript>This example needs JavaScript.</noscript></div>
+          </div>
+        </article>
+
+        <article class="step" id="step-2">
+          <header class="step__head">
+            <span class="step__no">2</span>
+            <div>
+              <h3>Gossip between nodes</h3>
+              <p class="step__path">ElygaCoin/2_gossip</p>
+            </div>
+          </header>
+          <div class="step__body step__body--wide">
+            <div class="step__text">
+              <p>Instead of one server there are many equal nodes. Each one periodically sends its neighbours everything it knows and takes from them whatever is newer: the higher version number wins. A new node only needs to know one neighbour; it learns about the rest through gossip.</p>
+              <pre class="code"><code>if (!isset($this->state[$port])
+    || (int)$data['version'] > (int)$this->state[$port]['version']) {
+    $this->state[$port] = $data;
+}</code></pre>
+              <p class="step__problem"><b>What is wrong:</b> nodes believe everything they hear. Anyone can announce “newer” news about somebody else’s account. Press “Jonas lies”.</p>
+            </div>
+            <div class="demo" data-demo="gossip"><noscript>This example needs JavaScript.</noscript></div>
+          </div>
+        </article>
+
+        <article class="step" id="step-3">
+          <header class="step__head">
+            <span class="step__no">3</span>
+            <div>
+              <h3>Keys and signatures</h3>
+              <p class="step__path">ElygaCoin/3_pki</p>
+            </div>
+          </header>
+          <div class="step__body">
+            <div class="step__text">
+              <p>A user name and password do not work here, because there is no server to check them. So every participant has a key pair: they sign a message with the private key, and anyone can use the public key to verify that they signed it and that the message has not changed. The public key doubles as the account number. There will be no “forgot password” button.</p>
+              <pre class="code"><code>public static function isValid($message, $crypted, $pubKey) {
+    return $message == self::decrypt($crypted, $pubKey);
+}</code></pre>
+              <p class="step__problem"><b>What is wrong:</b> a signature proves who sent something, not when. The same person can quite validly sign two transfers of the same coins to different recipients.</p>
+            </div>
+            <div class="demo" data-demo="pki"><noscript>This example needs JavaScript.</noscript></div>
+          </div>
+        </article>
+
+        <article class="step" id="step-4">
+          <header class="step__head">
+            <span class="step__no">4</span>
+            <div>
+              <h3>Proof of work</h3>
+              <p class="step__path">ElygaCoin/4_pow</p>
+            </div>
+          </header>
+          <div class="step__body">
+            <div class="step__text">
+              <p>To make it clear which transfer came first, writing a record has to be expensive. You look for a number (a <i>nonce</i>) that, appended to the message, makes its SHA-256 hash start with several zeros. It cannot be guessed, you have to try one after another, yet checking takes a single calculation. Every extra zero means 16 times more work on average. This may be the only program where being slow is a feature, not a bug.</p>
+              <pre class="code"><code>public static function findNonce($message, $frontString = '000000')
+{
+    $nonce = 0;
+    while (!self::isValidNonce($message, $nonce, $frontString)) {
+        ++$nonce;
+    }
+    return $nonce;
+}</code></pre>
+              <p>With the message “Hello World” the browser finds the same numbers as PHP did on the slides: 656, 107105, 616577 and 1439621.</p>
+              <p class="step__problem"><b>What is wrong:</b> work only slows things down. A cheat can still spend the same coins twice; it just takes longer.</p>
+            </div>
+            <div class="demo" data-demo="pow"><noscript>This example needs JavaScript.</noscript></div>
+          </div>
+        </article>
+
+        <article class="step" id="step-5">
+          <header class="step__head">
+            <span class="step__no">5</span>
+            <div>
+              <h3>The blockchain</h3>
+              <p class="step__path">ElygaCoin/5_blockchain</p>
+            </div>
+          </header>
+          <div class="step__body step__body--wide">
+            <div class="step__text">
+              <p>A blockchain is a linked list with hashes. Every block stores the hash of the block before it, and its own <i>nonce</i> is mined from the message and that hash together. Change an old block and its work is no longer valid; to hide that, you have to re-mine it and every block after it.</p>
+              <p>Two things worth remembering: a blockchain solves only the double-spend problem, and it is not a distributed database.</p>
+              <p class="step__problem"><b>What is wrong:</b> two nodes can each create a block with the same previous hash at the same time. The chain forks, and you need a rule for which branch to trust.</p>
+            </div>
+            <div class="demo" data-demo="chain"><noscript>This example needs JavaScript.</noscript></div>
+          </div>
+        </article>
+
+        <article class="step" id="step-6">
+          <header class="step__head">
+            <span class="step__no">6</span>
+            <div>
+              <h3>All together</h3>
+              <p class="step__path">ElygaCoin/6_final</p>
+            </div>
+          </header>
+          <div class="step__body step__body--wide">
+            <div class="step__text">
+              <p>The message in a block becomes a signed transfer. Balances are no longer stored anywhere: they are recalculated every time by walking the whole chain from the first block, in which Eligijus receives a million coins. Nodes gossip the entire chain to each other and always keep the longer valid one. In the talk the whole “global network” was three terminal windows on one computer.</p>
+              <pre class="code"><code>if (count($peerBlockChain) &lt;= count($this)) {
+    return;
+}
+if (!$peerBlockChain->isValid()) {
+    return;
+}
+$this->blocks = $peerBlockChain->blocks;</code></pre>
+              <div class="fork" role="img" aria-label="Diagram: after the second block the chain forks into two branches. The upper one has three new blocks, the lower one a single block. The longer branch wins, the shorter is discarded.">
+                <svg viewBox="0 0 560 150" aria-hidden="true">
+                  <g class="fork__link"><path d="M70 75h40M170 75h40"/><path d="M270 75c20 0 20-37 40-37M370 38h40M470 38h40"/></g>
+                  <g class="fork__link fork__link--dead"><path d="M270 75c20 0 20 37 40 37"/></g>
+                  <g class="fork__block"><rect x="10" y="55" width="60" height="40" rx="6"/><rect x="110" y="55" width="60" height="40" rx="6"/><rect x="210" y="55" width="60" height="40" rx="6"/></g>
+                  <g class="fork__block fork__block--win"><rect x="310" y="18" width="60" height="40" rx="6"/><rect x="410" y="18" width="60" height="40" rx="6"/><rect x="510" y="18" width="40" height="40" rx="6"/></g>
+                  <g class="fork__block fork__block--dead"><rect x="310" y="92" width="60" height="40" rx="6"/></g>
+                  <g class="fork__text"><text x="40" y="80">0</text><text x="140" y="80">1</text><text x="240" y="80">2</text><text x="340" y="43">3</text><text x="440" y="43">4</text><text x="530" y="43">5</text><text x="340" y="117">3′</text></g>
+                </svg>
+                <p>The longest chain rule: creating a block takes time, so rewriting history means mining faster than the rest of the network combined.</p>
+              </div>
+            </div>
+            <div class="demo" data-demo="final"><noscript>This example needs JavaScript.</noscript></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="open">
+      <div class="wrap">
+        <p class="label">Honestly</p>
+        <h2>What is <em>not solved</em></h2>
+        <p class="section__lead">Only a little stands between eLyga coin and overturning global finance: just these six things. The talk ended with this very list.</p>
+        <ul class="open">
+          <li><h3>Light client</h3><p>Every node keeps and sends around the whole chain. Not something to do on a phone.</p></li>
+          <li><h3>Motivation to mine</h3><p>Nobody is paid for creating a block. Mining is done for the love of it.</p></li>
+          <li><h3>Mining pools</h3><p>Miners who team up can have more power than the rest of the network.</p></li>
+          <li><h3>Code in a block</h3><p>Blocks hold transfers only. No programs, as in Ethereum.</p></li>
+          <li><h3>The cost of proof of work</h3><p>Security is bought with deliberately wasted electricity. Your fan will confirm.</p></li>
+          <li><h3>A lost private key</h3><p>The coins are gone, and there is nobody to call.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="code">
+      <div class="wrap">
+        <p class="label">Code</p>
+        <h2>Run it <em>on your own machine</em></h2>
+        <div class="run">
+          <div class="run__text">
+            <p>All the code and the slides are in an open repository. Why PHP? Not because it is a good idea, but because we can. You need PHP 7.1 or newer and a Linux or macOS terminal: the scripts use <code>bash</code>, <code>lsof</code> and <code>wget</code>.</p>
+            <p>Three terminal windows start three nodes, and transfers are sent from a fourth. Each node prints which neighbours it knows and which balances it has calculated from its chain.</p>
+            <div class="actions">
+              <a class="btn" href="https://github.com/Eligijus1/Blockchain_in_PHP" rel="noopener">Open on GitHub
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+              </a>
+            </div>
+          </div>
+          <pre class="term term--static"><code><span class="term__c"># three nodes, each in its own window</span>
+$ cd ElygaCoin/6_final
+$ ./gossip.sh Eligijus
+$ ./gossip.sh Petras Eligijus
+$ ./gossip.sh Jonas Petras
+
+<span class="term__c"># transfers</span>
+$ ./transfer.sh Eligijus Petras 60
+$ ./transfer.sh Petras Jonas 10
+$ ./transfer.sh Jonas Eligijus 10</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="wrap">
+        <p>eLyga coin is one of the <a href="https://www.elyga.lt/en/#work">eLyga projects</a>. The others are more serious.</p>
+        <p class="footer__small">© 2026 eLyga · Šiauliai</p>
+      </div>
+    </footer>
+  </main>
+
+  <script src="../js/elygacoin.js?v=1" defer></script>
+  <script src="../js/demos.js?v=1" defer></script>
+  <script src="../js/hero.js?v=1" defer></script>
+</body>
+</html>
